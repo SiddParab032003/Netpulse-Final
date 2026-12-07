@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+backups/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+build/
+
+# Local tooling
+.pytest_cache/
+.coverage
+.idea/
+.vscode/

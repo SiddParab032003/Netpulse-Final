@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}NetPulse{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'devices/netpulse.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'dashboard' %}" aria-label="NetPulse home">
+            <span class="brand-mark" aria-hidden="true">N</span>
+            <span>NetPulse</span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a href="{% url 'dashboard' %}" {% if request.path == '/' %}aria-current="page"{% endif %}>Overview</a>
+            <a href="{% url 'devices:list' %}" {% if '/devices/' in request.path %}aria-current="page"{% endif %}>Inventory</a>
+        </nav>
+        <a class="admin-link" href="{% url 'admin:index' %}">Admin <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="page-shell">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">NetPulse <span>·</span> Device operations</footer>
+</body>
+</html>
